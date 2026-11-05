@@ -167,3 +167,91 @@ body {
 .electric-blue { background: var(--electric-blue); }
 .pale-blue     { background: var(--pale-blue); }
 .rich-black    { background: var(--rich-black); }
+
+/* ----- Composite animation ----- */
+
+/* 1. ENTRANCE: every shape slides in from its own side */
+.composite > div {
+    opacity: 0;
+    animation-name: slide-in;
+    animation-duration: 0.8s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation-fill-mode: forwards;
+}
+
+@keyframes slide-in {
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* Start position + delay per shape */
+.slab               { translate: -80px 0;  animation-delay: 0s; }
+.cirkel.electric-blue { translate: 0 -80px; animation-delay: 0.1s; }
+.tegel.pale-blue    { translate: 80px 0;   animation-delay: 0.2s; }
+.pil                { translate: 0 80px;   animation-delay: 0.3s; }
+.ring               { translate: -80px 0;  animation-delay: 0.4s; }
+.cirkel.pale-blue   { translate: 0 80px;   animation-delay: 0.5s; }
+.tegel.electric-blue { translate: 80px 0;  animation-delay: 0.6s; }
+
+
+/* 2. LOOP: after the entrance, each shape keeps moving */
+.slab {
+    transform-origin: bottom;
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0s forwards,
+               stretch 5s ease-in-out 1.2s infinite;
+}
+.cirkel.electric-blue {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards,
+               float 4s ease-in-out 1.2s infinite;
+}
+.tegel.pale-blue {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards,
+               turn 6s ease-in-out 1.5s infinite;
+}
+.pil {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards,
+               slide 6s ease-in-out 1.5s infinite;
+}
+.ring {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s forwards,
+               pulse 4s ease-in-out 1.8s infinite;
+}
+.cirkel.pale-blue {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s forwards,
+               float 5s ease-in-out 2s infinite reverse;
+}
+.tegel.electric-blue {
+    animation: slide-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards,
+               turn 6s ease-in-out 3s infinite reverse;
+}
+
+@keyframes stretch {   /* tall pill gets shorter and taller */
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(0.8); }
+}
+@keyframes float {     /* circle floats up and down */
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-20px); }
+}
+@keyframes turn {      /* tile turns a quarter, pauses, turns back */
+    0%, 30%  { transform: rotate(0deg); }
+    50%, 80% { transform: rotate(90deg); }
+    100%     { transform: rotate(0deg); }
+}
+@keyframes slide {     /* wide pill slides left and right */
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(-24px); }
+}
+@keyframes pulse {     /* ring shrinks and grows */
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(0.8); }
+}
+
+
+/* 3. No movement for people who turned off animations */
+@media (prefers-reduced-motion: reduce) {
+    .composite > div {
+        animation: none !important;
+        opacity: 1;
+        translate: 0 0;
+    }
+}
