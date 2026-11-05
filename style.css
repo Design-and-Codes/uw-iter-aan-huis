@@ -1,124 +1,169 @@
+/* ----- Variabelen (uit het UIAH Design System) ----- */
+:root {
+    --navy-blue: #001b4b;
+    --electric-blue: #005cff;
+    --electric-blue-600: #0048cc;
+    --pale-blue: #dbe7f7;
+    --rich-black: #000913;
+    --white: #ffffff;
+    --text-secondary: #5b6b85;
+
+    --font-display: 'Montserrat', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --radius-l: 16px;
+    --radius-pill: 999px;
+}
+
+/* ----- Basis ----- */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Montserrat';
+    margin: 0;
+    background: var(--white);
+    color: var(--navy-blue);
+    font-family: var(--font-body);
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ----- Header ----- */
+.site-header {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    display: block;
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--navy-blue);
+    color: var(--white);
+    font: 600 14px/1.3 var(--font-body);
+}
+
+/* ----- Hero: tekst links, blokjes rechts ----- */
+.hero {
+    flex-grow: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+    display: flex;
+    flex-wrap: wrap;          /* op een smal scherm onder elkaar */
+    align-items: center;
+    gap: 40px;
+}
+
+.text-container {
+    flex: 999 1 520px;        /* tekst krijgt de meeste ruimte */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(48px, 7vw, 96px);   /* schaalt mee met het scherm */
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--navy-blue);
+}
+
+.title-accent {
+    color: var(--electric-blue);
+}
+
+.intro {
+    margin: 0;
+    max-width: 480px;
+    font: 400 18px/1.6 var(--font-body);
+    color: var(--text-secondary);
+}
+
+/* ----- Knoppen ----- */
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 60px;
+    padding: 0 32px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.button-primary {
+    background: var(--electric-blue);
+    color: var(--white);
+}
+
+.button-primary:hover {
+    background: var(--electric-blue-600);
+}
+
+.button-secondary {
+    background: var(--pale-blue);
+    color: var(--navy-blue);
+}
+
+.button-secondary:hover {
+    background: #c9daf2;
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--electric-blue);
+    outline-offset: 3px;
+}
+
+/* ----- Compositie van blokjes ----- */
+.composite {
+    flex: 1 1 360px;          /* blokjes minstens ~360px breed */
+    min-width: 0;
     display: grid;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
 }
 
-h1 {
-    font-size: 2.5rem;
-}
+/* Vormen */
+.slab   { grid-row: span 2; aspect-ratio: 1 / 2; border-radius: var(--radius-pill); }  /* hoge pil, 2 rijen */
+.cirkel { aspect-ratio: 1; border-radius: var(--radius-pill); }
+.tegel  { aspect-ratio: 1; border-radius: var(--radius-l); }
+.pil    { grid-column: span 2; border-radius: var(--radius-pill); }                    /* brede pil, 2 kolommen */
+.ring   { aspect-ratio: 1; border-radius: var(--radius-pill); border: 12px solid var(--navy-blue); }
 
-span > h1, span > p  {
-    margin: 0;
-}
-
-p {
-    font-size: 24px;
-}
-
-.container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-#construction-text {
-    padding-left: 5rem;
-}
-
-#construction-text__paragraphs {
-    padding-top: 1rem;
-}
-
-.contact-buttons {
-    padding-top: 1rem;
-    display: flex;
-}
-
-img {
-    margin-right: 1rem;
-}
-
-#rotating-logo {
-    animation: rotation 20s infinite linear;
-}
-
-@keyframes rotation {
-    from {
-        transform: rotate(0deg);
-    } 
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* ----- MEDIA QUERIES ----- */
-
- /* Extra small devices (phones, 600px and down) */
-@media only screen and (max-width: 600px) {
-    body {
-        display: grid;
-    }
-
-    h1 {
-        font-size: 1.7rem;
-    }
-
-    p {
-        font-size: 1.25rem;
-    }
- 
-    .container {
-        display: block;
-        align-items: flex-start;
-    }
-    
-    .row {
-        display: grid;
-        justify-content: center;
-    }
-
-    .image-wrapper {
-        margin: 4rem 0 2rem;
-    }
-
-    #rotating-logo {
-        margin: 0;
-        width: 100px;
-        height: 100px;
-    }
-
-    #construction-text {
-        padding: 0 2.5rem;
-    }
-
-    .contact-buttons > a > img {
-        width: 50px;
-        height: 50px;
-    }
-
-}
-
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (min-width: 600px) {
-
-}
-
-/* Medium devices (landscape tablets, 768px and up) */
-@media only screen and (min-width: 768px) {
-
-}
-
-/* Large devices (laptops/desktops, 992px and up) */
-@media only screen and (min-width: 992px) {
-
-}
-
-/* Extra large devices (large laptops and desktops, 1200px and up) */
-@media only screen and (min-width: 1200px) {
-
-} 
+/* Kleuren */
+.navy-blue     { background: var(--navy-blue); }
+.electric-blue { background: var(--electric-blue); }
+.pale-blue     { background: var(--pale-blue); }
+.rich-black    { background: var(--rich-black); }

@@ -1,51 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Uw IT'er Aan Huis</title>
+    <title>Uw IT'er Aan Huis — Binnenkort online</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
 
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <div class="container">
-        <div class="image-wrapper">
-            <div class="row">
-                <img src="img/Black on white logo.svg" alt="Uw IT'er Aan Huis Logo" height="315" width="315" id="rotating-logo" />
+    <div class="page">
+
+        <header class="site-header">
+            <img class="logo" src="assets/uiah-logo-navy-transparent.png" alt="Uw IT'er Aan Huis" />
+            <span class="status-badge">Binnenkort online</span>
+        </header>
+
+        <main class="hero">
+            <div class="text-container">
+                <h1 class="title">
+                    Nieuwe website.<br />
+                    <span class="title-accent">Zelfde hulp.</span>
+                </h1>
+
+                <p class="intro">Terwijl we bouwen, helpen we u gewoon verder. Bij u thuis, aan de keukentafel.</p>
+
+                <div class="button-container">
+                    <a class="button button-primary" href="tel:+31 6 87904008">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        Bel ons
+                    </a>
+                    <a class="button button-secondary" href="mailto:uwiteraanhuis@gmail.com">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+                        Mail ons
+                    </a>
+                </div>
             </div>
-        </div>
-        <div class="row" id="construction-text">
-            <div id="construction-text__heading">
-                <span>
-                    <h1>Wij zijn op dit moment </h1> 
-                </span>
-                <span>
-                    <h1>druk bezig met de bouw van</h1>
-                </span>
-                <span>
-                    <h1>onze website.</h1>
-                </span>
+
+            <div class="composite" aria-hidden="true">
+                <div class="slab navy"></div>
+                <div class="cirkel electric-blue"></div>
+                <div class="tegel pale-blue"></div>
+                <div class="pil rich-black"></div>
+                <div class="ring"></div>
+                <div class="cirkel pale-blue"></div>
+                <div class="tegel electric-blue"></div>
             </div>
-            <div id="construction-text__paragraphs">
-                <span>
-                    <p>Heeft u vragen in de tussentijd?</p> 
-                </span>
-                <span>
-                    <p>Dan kunt u contact opnemen met ons via de onderstaande opties.</p>
-                </span>
-            </div>
-            <div class="contact-buttons">
-                <a href="https://wa.me/31687904008"><img src="img/WhatsApp button.png" alt="WhatsApp"></a>
-                <a href="mailto:uwiteraanhuis@proton.me"><img src="img/Email button.png" alt="Email"></a>
-            </div>
-        </div>
+        </main>
+
     </div>
 </body>
 
